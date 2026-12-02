@@ -13,3 +13,39 @@
   font-weight: 400;
   letter-spacing: normal;
 }
+
+/* Keep the camera drift behind the page, independent of scrolling. */
+body {
+  isolation: isolate;
+  background: #524d48;
+  --desert-light: linear-gradient(#12171b6e, #19131033 45%, #1913109e);
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -2vmax;
+  pointer-events: none;
+  background: var(--desert-light), url(hero.webp) center / cover no-repeat;
+}
+body::before { z-index: -2; }
+body::after {
+  z-index: -1;
+  /* Feather only the open sky, clear of the sphere and rocky horizon. */
+  mask-image: radial-gradient(ellipse 42% 34% at 22% 20%, black 25%, transparent 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: desert-camera 36s ease-in-out infinite alternate; }
+  body::after { animation: desert-sky 36s ease-in-out infinite alternate; }
+  @keyframes desert-camera {
+    from { transform: translate(-.42vmax, .15vmax) scale(1.005); }
+    to { transform: translate(.42vmax, -.15vmax) scale(1.018); }
+  }
+  @keyframes desert-sky {
+    from { transform: translate(-.6vmax, .1vmax) scale(1.005); }
+    to { transform: translate(.05vmax, -.05vmax) scale(1.013); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+}
